@@ -1,0 +1,3 @@
+Welcome to the redmine-git-passenger-docker wiki!
+
+[[updateredmine|Update Redmine]]

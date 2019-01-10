@@ -1,0 +1,34 @@
+* Stop current Redmine
+* SQL dump database (I use MySQL)
+* Download new Redmine in a new folder, not where the current Redmine resides. Par example redmine-3.4.4.
+* Copy your database settings file config/database.yml into the new config folder:
+<pre>redmine\config\database.yml ---> redmine-3.4.4\config\database.yml</pre>
+Note: Check if there are differencies between redmine\config\database.yml.example and
+redmine-3.4.4\config\database.yml.example and make corrections in
+redmine-3.4.4\config\database.yml if needed.
+* Copy your configuration file config/configuration.yml into the new config folder:
+<pre>redmine\config\configuration.yml --> redmine-3.4.4\config\configuration.yml</pre>
+Note: Check if there are differencies between redmine\config\configuration.yml.example
+and redmine-3.4.4\config\configuration.yml.example and make corrections in
+redmine-3.4.4\config\configuration.yml if needed.
+
+* Copy Gemfile.local into your new installation (if you have one):
+<pre>redmine\Gemfile.local --> redmine-m.n.p\Gemfile.local</pre>
+* Check Gemfile. It you have done local modifications do Winmerge, not direct copy.
+* Copy the redmine\files folder content into your new installation:
+<pre>redmine\files --> redmine-3.4.4\files</pre>
+* Copy the additional installed themes from redmine\public\themes to redmine-3.4.4\public\themes
+If the themes shipped with Redmine were modified in the old installation, copy/move the changes in the new installation if applicable.
+* Copy your installed plugins from redmine\plugins to redmine-3.4.4\plugins.
+Note that you have to check for new released versions of the plugins and also check the compatibility of present versions with the new version of Redmine. See http://www.redmine.org and/or plugins' sites for new versions.
+* Rename current Redmine folder to its original name, i.e. redmine --> redmine-3.1.1
+* Rename the new redmine folder to redmine, i.e. redmine-3.4.4 --> redmine.
+* Open a console that have access to ruby devkit (for ruby 2.3 or less) or MSYS2 (for Ruby 2.4) in PATH= variable. Note: I use ruby 2.3, because mysql2 gem is not ready for ruby 2.4 yet (it soon will be ready for 2.4 and 2.5). Go to new Redmine folder.
+* Run 'bundle install --without test development' or 'bundle install --without test development rmagick' if you do not use rmagick / ImageMagick
+* Run the following command from your Redmine root folder 'rake generate_secret_token'
+* Update core tables. Execute 'rake db:migrate RAILS_ENV=production'
+* Update plugin tables. Execute 'rake redmine:plugins:migrate RAILS_ENV=production'
+* You should clear the cache and the existing sessions by executing following commands:
+<pre>rake tmp:cache:clear
+rake tmp:sessions:clear</pre>
+* Start Redmine. If all has gone well, you have to see new Redmine in your browser.
